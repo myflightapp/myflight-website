@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<base href="/">
+<title>Live traffic | MyFlight</title>
+<meta name="description" content="Set up live aircraft in MSFS 2020 and 2024 with MyFlight: the FSLTL base models, the settings to turn off, and how ATC handles the traffic.">
+<link rel="canonical" href="https://myflight.fly/docs/live-traffic/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MyFlight">
+<meta property="og:title" content="Live traffic | MyFlight">
+<meta property="og:description" content="Set up live aircraft in MSFS 2020 and 2024 with MyFlight: the FSLTL base models, the settings to turn off, and how ATC handles the traffic.">
+<meta property="og:url" content="https://myflight.fly/docs/live-traffic/">
+<meta property="og:image" content="https://myflight.fly/img/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" type="image/png" href="img/icon-192.png" sizes="192x192">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="stylesheet" href="site.css?b357080b">
+</head>
+<body>
+<header class="top"><div class="wrap">
+<a class="home" href="./" aria-label="MyFlight, home"><img src="img/logo.png" alt="" width="394" height="149"></a>
+<nav aria-label="Main"><a href="flights/" data-nav="flights">My flights</a><a href="docs/" aria-current="page">Guides</a><a href="help/" data-nav="help">Help</a><a href="forum/" data-nav="forum">Forum</a></nav>
+<button class="btn" id="account" type="button">Sign in</button>
+</div></header>
+<main>
+<section class="docs"><div class="wrap"><details class="menu" open><summary>Guides</summary><nav aria-label="Guides"><a href="docs/">All guides</a><a href="docs/getting-started/">Getting started</a><a href="docs/first-flight/">Your first flight</a><a href="docs/talking-to-atc/">Talking to ATC</a><a href="docs/ai-models/">AI models</a><a href="docs/charts/">Charts</a><a href="docs/live-traffic/" aria-current="page">Live traffic</a><a href="docs/overlay-and-settings/">Overlay and settings</a></nav></details><article><h1>Live traffic</h1>
+<p class="lead">MyFlight can put real flights around you, from live position data.</p>
+<h2 id="setup">Set it up</h2>
+<ol>
+<li>Install the <b>FSLTL base models</b> in the Community folder of your simulator. MyFlight uses their aircraft and liveries. Don't run FSLTL's own injector at the same time.</li>
+<li>Turn off the simulator's own traffic, as shown below.</li>
+<li>In MyFlight, open <b>Traffic</b>, <b>Settings</b>, and set <b>Live traffic injector</b> to active.</li>
+<li>Restart MyFlight and load your flight. Give it a few minutes to fill the airport.</li>
+</ol>
+<h2 id="off">Turn off the simulator's traffic</h2>
+<p>If you leave it on, you get aircraft inside each other.</p>
+<ul>
+<li><b>MSFS 2020:</b> in Options, General Options, Traffic, set Aircraft Traffic Type to Off and Ground Aircraft Density to 0.</li>
+<li><b>MSFS 2024:</b> in Options, General, set Aircraft Traffic Type to Off under Online, and Parked Aircraft Quantity and Aircraft Traffic Quantity to Off under Graphics.</li>
+</ul>
+<p>Close any other traffic add-on too.</p>
+<h2 id="modes">Should live aircraft make room for you?</h2>
+<p>Choose this with <b>Live aircraft</b>, in <b>Traffic</b>, <b>Settings</b>:</p>
+<ul>
+<li><b>Live data as a guide:</b> ATC can slow aircraft, hold them or send them around to fit you in. This is the normal setting.</li>
+<li><b>Follow live data exactly:</b> aircraft do what they did in reality and never wait for you. You have to fit in.</li>
+</ul>
+<h2 id="runways">Which runways are used</h2>
+<p>ATC normally uses the runways in your SimBrief ATIS. Turn on <b>Wait for live flights</b> to use the runways that real aircraft are using. ATC then waits until it has seen some, which can take a few minutes.</p>
+<h2 id="list">See and change the traffic</h2>
+<p>The <b>Traffic</b> page lists every aircraft with its route, status and gate. You can add or remove aircraft there. One you remove stays away for the rest of the flight.</p>
+<h2 id="radio">Hearing other aircraft</h2>
+<p>You hear ATC talk to the other aircraft on your frequency. <b>How busy the radio is</b> sets how much.</p>
+<h2 id="empty">Good to know</h2>
+<ul>
+<li>Live data has gaps, so a small airport can be empty.</li>
+<li>More aircraft means more work for your PC. If the simulator stutters, lower the limits in <b>Traffic</b>, <b>Settings</b>.</li>
+</ul>
+<nav class="turn" aria-label="More guides"><a href="docs/charts/"><small>Previous</small>Charts</a><a href="docs/overlay-and-settings/"><small>Next</small>Overlay and settings</a></nav></article></div></section>
+</main>
+<footer class="foot"><div class="wrap"><span style="margin-right:auto">For flight simulation only. Not affiliated with Microsoft or Asobo Studio.</span><a href="docs/">Guides</a><a href="help/#faq">Questions</a><a href="help/#trouble">Troubleshooting</a><a href="forum/">Forum</a><a href="help/#contact">Contact us</a><a href="privacy/">Privacy</a><a href="terms/">Terms</a></div></footer>
+<dialog id="signin" aria-labelledby="signin-t"><h2 id="signin-t" style="font-size:25px" tabindex="-1"></h2><p class="soft" id="signin-p" style="margin-top:10px;overflow-wrap:anywhere"></p><div id="signin-b"></div></dialog>
+<script src="config.js?b357080b"></script>
+<script src="store.js?b357080b"></script>
+<script src="account.js?b357080b"></script>
+<script src="flights.js?b357080b"></script>
+<script src="app.js?b357080b"></script>
+</body>
+</html>

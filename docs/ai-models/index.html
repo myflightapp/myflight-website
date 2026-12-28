@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<base href="/">
+<title>AI models | MyFlight</title>
+<meta name="description" content="Which AI model to use with MyFlight, what Low to Ultra means, how to run it in LM Studio or Ollama, and how to add a model of your own.">
+<link rel="canonical" href="https://myflight.fly/docs/ai-models/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MyFlight">
+<meta property="og:title" content="AI models | MyFlight">
+<meta property="og:description" content="Which AI model to use with MyFlight, what Low to Ultra means, how to run it in LM Studio or Ollama, and how to add a model of your own.">
+<meta property="og:url" content="https://myflight.fly/docs/ai-models/">
+<meta property="og:image" content="https://myflight.fly/img/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" type="image/png" href="img/icon-192.png" sizes="192x192">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="stylesheet" href="site.css?b357080b">
+</head>
+<body>
+<header class="top"><div class="wrap">
+<a class="home" href="./" aria-label="MyFlight, home"><img src="img/logo.png" alt="" width="394" height="149"></a>
+<nav aria-label="Main"><a href="flights/" data-nav="flights">My flights</a><a href="docs/" aria-current="page">Guides</a><a href="help/" data-nav="help">Help</a><a href="forum/" data-nav="forum">Forum</a></nav>
+<button class="btn" id="account" type="button">Sign in</button>
+</div></header>
+<main>
+<section class="docs"><div class="wrap"><details class="menu" open><summary>Guides</summary><nav aria-label="Guides"><a href="docs/">All guides</a><a href="docs/getting-started/">Getting started</a><a href="docs/first-flight/">Your first flight</a><a href="docs/talking-to-atc/">Talking to ATC</a><a href="docs/ai-models/" aria-current="page">AI models</a><a href="docs/charts/">Charts</a><a href="docs/live-traffic/">Live traffic</a><a href="docs/overlay-and-settings/">Overlay and settings</a></nav></details><article><h1>AI models</h1>
+<p class="lead">The AI understands what you say in your own words. It runs on your PC.</p>
+<p>Standard calls, such as clearance, taxi and take-off, don't use it, so they stay quick with any model.</p>
+<h2 id="which">Which one to choose</h2>
+<p>Each model is marked <b>Low</b>, <b>Medium</b>, <b>High</b> or <b>Ultra</b>. That's how much memory it needs, not how good it is. The simulator uses the same graphics card, so leave room for it.</p>
+<p>We gave some of the models calls in a pilot's own words and counted how many they understood:</p>
+<div class="scroll"><table>
+<tr><th>Model</th><th>Tier</th><th>Memory</th><th>Understood</th></tr>
+<tr><td>Gemma 4 E4B</td><td>High</td><td>6 GB</td><td>80%</td></tr>
+<tr><td>Qwen3.5 4B</td><td>Medium</td><td>4 GB</td><td>71%</td></tr>
+<tr><td>Llama 3.2 3B</td><td>Low</td><td>2 GB</td><td>62%</td></tr>
+<tr><td>Gemma 4 E2B</td><td>Medium</td><td>4 GB</td><td>58%</td></tr>
+</table></div>
+<p class="small">Gemma 4 E4B was tested with 118 calls on a gaming PC, the others with 55 calls on a different computer. A few percent between two models means little. We haven't tested the larger models in the list.</p>
+<p>Start with <b>Gemma 4 E4B</b>. If the simulator starts to stutter or ATC answers slowly, try <b>Qwen3.5 4B</b>, then <b>Llama 3.2 3B</b>.</p>
+<h2 id="get">Get a model</h2>
+<ol>
+<li>Open <b>Settings</b>, <b>Performance</b>, <b>AI model</b>.</li>
+<li>Choose <b>LM Studio</b> or <b>Ollama</b>. You only need one of them.</li>
+<li>If it isn't installed or running, press <b>Install</b> or <b>Start</b>.</li>
+<li>Press <b>Download</b> next to a model. It's used as soon as it has downloaded.</li>
+</ol>
+<figure class="narrow"><img src="img/docs-ai-model.webp" width="640" height="835" loading="lazy" alt="The list of AI models in Settings, each with its tier, the memory it needs and a Download button"><figcaption>The AI model list in Settings, Performance.</figcaption></figure>
+<p>After that, MyFlight starts LM Studio or Ollama and loads your model each time it starts. To stop that, turn off <b>Start the AI app</b> under <b>Settings</b>, <b>LLM</b>.</p>
+<h2 id="thinking">LM Studio: turn off thinking</h2>
+<p>Some models think before they answer, which is too slow for a radio. MyFlight tells you next to each model that does this. Open the model's settings in LM Studio and turn off <b>Enable Thinking</b>. With Ollama you don't need to do anything.</p>
+<h2 id="own">Use a model of your own</h2>
+<p>Under <b>Another model</b>, enter its name or a Hugging Face link, or press <b>Import a .gguf file</b>. Your file stays where it is. Be careful with very small models: in our tests, some of them made ATC act on things the pilot hadn't asked for.</p>
+<h2 id="charts">The chart model</h2>
+<p>This second model is only for charts that are saved as pictures. You can fly without it. It runs in the same app as the model for ATC.</p>
+<nav class="turn" aria-label="More guides"><a href="docs/talking-to-atc/"><small>Previous</small>Talking to ATC</a><a href="docs/charts/"><small>Next</small>Charts</a></nav></article></div></section>
+</main>
+<footer class="foot"><div class="wrap"><span style="margin-right:auto">For flight simulation only. Not affiliated with Microsoft or Asobo Studio.</span><a href="docs/">Guides</a><a href="help/#faq">Questions</a><a href="help/#trouble">Troubleshooting</a><a href="forum/">Forum</a><a href="help/#contact">Contact us</a><a href="privacy/">Privacy</a><a href="terms/">Terms</a></div></footer>
+<dialog id="signin" aria-labelledby="signin-t"><h2 id="signin-t" style="font-size:25px" tabindex="-1"></h2><p class="soft" id="signin-p" style="margin-top:10px;overflow-wrap:anywhere"></p><div id="signin-b"></div></dialog>
+<script src="config.js?b357080b"></script>
+<script src="store.js?b357080b"></script>
+<script src="account.js?b357080b"></script>
+<script src="flights.js?b357080b"></script>
+<script src="app.js?b357080b"></script>
+</body>
+</html>
