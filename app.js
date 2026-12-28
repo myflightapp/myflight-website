@@ -6,109 +6,104 @@
     return e;
   };
 
-  // --- Which view the address asks for -----------------------------------------------
-  const views = [...document.querySelectorAll('[data-view]')];
+  // --- Addresses from before every page had its own (myflight.fly/#help) ---------------
+  const MOVED = { help: 'help/', faq: 'help/#faq', trouble: 'help/#trouble', forum: 'forum/', privacy: 'privacy/', terms: 'terms/' };
   function route() {
-    const id = location.hash.slice(1) || 'top';
+    const id = location.hash.slice(1);
+    if ($('app') && MOVED[id]) location.replace(MOVED[id]);
     // The app's "Create an account" opens the site here.
     if (id === 'signup') forum.ask('signup');
-    const target = $(id) || $('top');
-    const view = target.closest('[data-view]') || views[0];
-    for (const v of views) v.hidden = v !== view;
-    for (const a of document.querySelectorAll('[data-nav]')) {
-      if (a.dataset.nav === view.dataset.view) a.setAttribute('aria-current', 'page');
-      else a.removeAttribute('aria-current');
-    }
-    if (target === view) scrollTo(0, 0);
-    else target.scrollIntoView();
-    if (view.dataset.view === 'forum') forum.open();
   }
 
-  // --- The app, running on sample data (demo/, built from app/demo) --------------------
-  const PAGES = [
-    ['Flight', 'Flight: every call with its time, the frequency you are on, your route and the next waypoint.'],
-    ['Preflight', 'Preflight: pick a sample flight, a runway and a SID, and read the weather.'],
-    ['Map', 'Map: the airport with its taxiways and gates. Click an aircraft to see who it is.'],
-    ['Charts', 'Charts: the ones in your plan come first. The pages here are stand-ins.'],
-    ['Traffic', 'Traffic: every aircraft around you and the airport timetable. Add or remove one.'],
-    ['Settings', 'Settings: microphone, voices, the AI, and one switch for performance.'],
-    ['Account', 'Account: your ChartFox sign-in and the versions you run.'],
-  ];
-  const STARTS = [['gate', 'At the gate'], ['taxi', 'Taxiing'], ['cruise', 'In cruise'], ['landing', 'Landing']];
-  let page = 'Flight', start = 'gate', frame = null;
-  const press = (box, key) => {
-    for (const b of box.children) b.setAttribute('aria-pressed', b.dataset.key === key);
-  };
-  const buttons = (box, list, act) => box.append(...list.map(([key, label]) => {
-    const b = el('button', { type: 'button', textContent: label || key, onclick: () => act(key) });
-    b.dataset.key = key;
-    return b;
-  }));
-  const demo = (box, options, title) => {
-    const f = el('iframe', { title, src: `demo/index.html#${options}`, allowFullscreen: true });
-    box.replaceChildren(f);
-    return f;
-  };
-  function run() { frame = demo($('app'), `start=${start}`, 'MyFlight, running on sample data'); }
-  function told(name) {
-    page = name;
-    press($('tabs'), name);
-    $('shotcap').textContent = PAGES.find(([n]) => n === name)[1];
-  }
-  buttons($('tabs'), PAGES.map(([n]) => [n]), (name) => {
-    if (!frame) run();
-    frame.contentWindow.postMessage({ page: name }, '*');
-  });
-  buttons($('starts'), STARTS, (key) => { start = key; press($('starts'), key); run(); });
-  press($('starts'), start);
-  told(page);
-  addEventListener('message', (e) => {
-    if (frame && e.source === frame.contentWindow && e.data?.myflight === 'page' && PAGES.some(([n]) => n === e.data.page)) {
-      // A new run opens on Flight: go back to the page that was open.
-      if (e.data.page === 'Flight' && page !== 'Flight' && !frame.seen) frame.contentWindow.postMessage({ page }, '*');
-      else told(e.data.page);
-      frame.seen = true;
+  // --- Home page only ------------------------------------------------------------------
+  if ($('app')) home();
+  function home() {
+    // --- The app, running on sample data (demo/, built from app/demo) --------------------
+    const PAGES = [
+      ['Flight', 'Flight: every call with its time, the frequency you are on, your route and the next waypoint.'],
+      ['Preflight', 'Preflight: pick a sample flight, a runway and a SID, and read the weather.'],
+      ['Map', 'Map: the airport with its taxiways and gates. Click an aircraft to see who it is.'],
+      ['Charts', 'Charts: the ones in your plan come first. The pages here are stand-ins.'],
+      ['Traffic', 'Traffic: every aircraft around you and the airport timetable. Add or remove one.'],
+      ['Settings', 'Settings: microphone, voices, the AI, and one switch for performance.'],
+      ['Account', 'Account: your ChartFox sign-in and the versions you run.'],
+    ];
+    const STARTS = [['gate', 'At the gate'], ['taxi', 'Taxiing'], ['cruise', 'In cruise'], ['landing', 'Landing']];
+    let page = 'Flight', start = 'gate', frame = null;
+    const press = (box, key) => {
+      for (const b of box.children) b.setAttribute('aria-pressed', b.dataset.key === key);
+    };
+    const buttons = (box, list, act) => box.append(...list.map(([key, label]) => {
+      const b = el('button', { type: 'button', textContent: label || key, onclick: () => act(key) });
+      b.dataset.key = key;
+      return b;
+    }));
+    const demo = (box, options, title) => {
+      const f = el('iframe', { title, src: `demo/index.html#${options}`, allowFullscreen: true });
+      box.replaceChildren(f);
+      return f;
+    };
+    function run() { frame = demo($('app'), `start=${start}`, 'MyFlight, running on sample data'); }
+    function told(name) {
+      page = name;
+      press($('tabs'), name);
+      $('shotcap').textContent = PAGES.find(([n]) => n === name)[1];
     }
-  });
-  $('again').onclick = run;
-  $('full').onclick = () => { if (!frame) run(); frame.requestFullscreen?.().catch(() => {}); };
-  const near = new IntersectionObserver((seen) => {
-    for (const { isIntersecting, target } of seen) {
-      if (!isIntersecting) continue;
-      near.unobserve(target);
-      if (target.id === 'app') { if (!frame) run(); } else demo(target, 'show=overlays&start=taxi', 'The compact and the expanded overlay');
-    }
-  }, { rootMargin: '300px' });
-  near.observe($('app'));
-  near.observe($('pair'));
-  if (matchMedia('(prefers-reduced-motion:reduce)').matches) document.querySelector('.airport').pauseAnimations();
+    buttons($('tabs'), PAGES.map(([n]) => [n]), (name) => {
+      if (!frame) run();
+      frame.contentWindow.postMessage({ page: name }, '*');
+    });
+    buttons($('starts'), STARTS, (key) => { start = key; press($('starts'), key); run(); });
+    press($('starts'), start);
+    told(page);
+    addEventListener('message', (e) => {
+      if (frame && e.source === frame.contentWindow && e.data?.myflight === 'page' && PAGES.some(([n]) => n === e.data.page)) {
+        // A new run opens on Flight: go back to the page that was open.
+        if (e.data.page === 'Flight' && page !== 'Flight' && !frame.seen) frame.contentWindow.postMessage({ page }, '*');
+        else told(e.data.page);
+        frame.seen = true;
+      }
+    });
+    $('again').onclick = run;
+    $('full').onclick = () => { if (!frame) run(); frame.requestFullscreen?.().catch(() => {}); };
+    const near = new IntersectionObserver((seen) => {
+      for (const { isIntersecting, target } of seen) {
+        if (!isIntersecting) continue;
+        near.unobserve(target);
+        if (target.id === 'app') { if (!frame) run(); } else demo(target, 'show=overlays&start=taxi', 'The compact and the expanded overlay');
+      }
+    }, { rootMargin: '300px' });
+    near.observe($('app'));
+    near.observe($('pair'));
+    if (matchMedia('(prefers-reduced-motion:reduce)').matches) document.querySelector('.airport').pauseAnimations();
 
-  // --- Gate to gate --------------------------------------------------------------------
-  const STAGES = [
-    ['Clearance', 'Route, SID, first level and squawk.', 'Qantas four zero one, cleared to Melbourne via OLSEM one departure, flight planned route, climb via SID to five thousand, squawk four two one five.', 'Cleared to Melbourne via OLSEM one, climb via SID five thousand, squawk four two one five, Qantas four zero one.'],
-    ['Ground', 'Pushback, and taxi by the real taxiway names.', 'Qantas four zero one, hold short of runway two five on Alpha.', 'Holding short runway two five on Alpha, Qantas four zero one.'],
-    ['Tower', 'Line up and take-off, once the runway is clear.', 'Qantas four zero one, wind three three zero degrees one two knots, runway three four right, cleared for take-off.', 'Runway three four right, cleared for take-off, Qantas four zero one.'],
-    ['Departure', 'Climb on your SID, inside its limits.', 'Qantas four zero one, Sydney Departure, identified, climb to flight level three six zero.', 'Climb to flight level three six zero, Qantas four zero one.'],
-    ['Centre', 'Level changes, directs and the descent.', 'Qantas four zero one, when ready descend to niner thousand feet.', 'When ready, descend to niner thousand, Qantas four zero one.'],
-    ['Approach', 'Your STAR or vectors, then the approach.', 'Qantas four zero one, cleared ILS approach runway three four.', 'Cleared ILS approach runway three four, Qantas four zero one.'],
-    ['Arrival', 'Landing, taxi in, and a gate that suits your airline.', 'Qantas four zero one, runway three four, cleared to land.', 'Runway three four, cleared to land, Qantas four zero one.'],
-  ];
-  function stage(name) {
-    const i = STAGES.findIndex(([n]) => n === name);
-    const [, text, atc, you] = STAGES[i];
-    press($('stops'), name);
-    $('here').setAttribute('d', `M${100 + i * 200} 0V290`);
-    $('stagename').textContent = name;
-    $('stagetext').textContent = text;
-    $('stagecalls').replaceChildren(
-      el('div', { className: 'atc' }, el('small', { textContent: 'ATC' }), atc),
-      el('div', { className: 'you' }, el('small', { textContent: 'You' }), you));
+    // --- Gate to gate --------------------------------------------------------------------
+    const STAGES = [
+      ['Clearance', 'Route, SID, first level and squawk.', 'Qantas four zero one, cleared to Melbourne via OLSEM one departure, flight planned route, climb via SID to five thousand, squawk four two one five.', 'Cleared to Melbourne via OLSEM one, climb via SID five thousand, squawk four two one five, Qantas four zero one.'],
+      ['Ground', 'Pushback, and taxi by the real taxiway names.', 'Qantas four zero one, hold short of runway two five on Alpha.', 'Holding short runway two five on Alpha, Qantas four zero one.'],
+      ['Tower', 'Line up and take-off, once the runway is clear.', 'Qantas four zero one, wind three three zero degrees one two knots, runway three four right, cleared for take-off.', 'Runway three four right, cleared for take-off, Qantas four zero one.'],
+      ['Departure', 'Climb on your SID, inside its limits.', 'Qantas four zero one, Sydney Departure, identified, climb to flight level three six zero.', 'Climb to flight level three six zero, Qantas four zero one.'],
+      ['Centre', 'Level changes, directs and the descent.', 'Qantas four zero one, when ready descend to niner thousand feet.', 'When ready, descend to niner thousand, Qantas four zero one.'],
+      ['Approach', 'Your STAR or vectors, then the approach.', 'Qantas four zero one, cleared ILS approach runway three four.', 'Cleared ILS approach runway three four, Qantas four zero one.'],
+      ['Arrival', 'Landing, taxi in, and a gate that suits your airline.', 'Qantas four zero one, runway three four, cleared to land.', 'Runway three four, cleared to land, Qantas four zero one.'],
+    ];
+    function stage(name) {
+      const i = STAGES.findIndex(([n]) => n === name);
+      const [, text, atc, you] = STAGES[i];
+      press($('stops'), name);
+      $('here').setAttribute('d', `M${100 + i * 200} 0V290`);
+      $('stagename').textContent = name;
+      $('stagetext').textContent = text;
+      $('stagecalls').replaceChildren(
+        el('div', { className: 'atc' }, el('small', { textContent: 'ATC' }), atc),
+        el('div', { className: 'you' }, el('small', { textContent: 'You' }), you));
+    }
+    buttons($('stops'), STAGES.map(([n]) => [n]), stage);
+    stage('Clearance');
   }
-  buttons($('stops'), STAGES.map(([n]) => [n]), stage);
-  stage('Clearance');
 
   // --- Help search -------------------------------------------------------------------
-  $('find').oninput = () => {
+  if ($('find')) $('find').oninput = () => {
     const words = $('find').value.toLowerCase().split(/\s+/).filter(Boolean);
     let any = false;
     for (const d of document.querySelectorAll('.qa details')) {
@@ -141,13 +136,16 @@
       store = await Promise.race([openStore(), late]).catch(() => null);
       if (store) {
         me = await store.me();
-        store.onChange(async () => { me = await store.me(); account.update(store, me); draw(); });
+        store.onChange(async () => { me = await store.me(); account.update(store, me); if ($('forum')) draw(); });
       }
       account.update(store, me);
       const how = await store?.arrived?.();
       if (how) account.arrived(how);
     }
     const ready = () => (starting ||= start());
+    const ask = async (what) => { await ready(); account.open(what); };
+    $('account').onclick = () => ask();
+    if (!$('forum')) return { ready, ask };
 
     function draw() {
       if (!store) return note('The forum isn\u2019t open yet. It opens with the beta.');
@@ -234,8 +232,6 @@
     };
     $('fback').onclick = back;
 
-    const ask = async (what) => { await ready(); account.open(what); };
-    $('account').onclick = () => ask();
     return { open, ready, ask };
   })();
 
@@ -246,5 +242,6 @@
 
   addEventListener('hashchange', route);
   route();
-  if (window.MYFLIGHT.supabaseUrl) forum.ready();
+  if ($('forum')) forum.open();
+  else if (window.MYFLIGHT.supabaseUrl) forum.ready();
 }

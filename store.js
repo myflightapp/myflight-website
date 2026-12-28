@@ -21,7 +21,7 @@
 
   async function supabaseStore() {
     await load('vendor/supabase-2.120.0.js');
-    const here = location.origin + location.pathname;
+    const here = `${location.origin}/`; // the one address Supabase may send people back to
     // Read before the client starts: it takes the code out of the address.
     const params = new URLSearchParams(location.search);
     const code = params.has('code'), refused = params.has('error');

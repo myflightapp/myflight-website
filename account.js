@@ -79,7 +79,7 @@
     }, email(), newPassword(), nameField(), newsletter(false),
     el('small', {}, 'By creating an account you agree to the ', page('terms', 'terms'), ' and confirm you have read the ', page('privacy', 'privacy policy'), '. You must be 16 or older.')),
     el('p', { className: 'more' }, link('I already have an account', () => logIn())));
-  const page = (id, textContent) => el('a', { href: `#${id}`, textContent, onclick: () => box.close() });
+  const page = (id, textContent) => el('a', { href: `${id}/`, target: '_blank', textContent });
 
   function confirm(address, text = 'Open the link in it to finish. If you already have an account with this address, sign in or reset your password instead.') {
     const note = el('p', { className: 'soft' });

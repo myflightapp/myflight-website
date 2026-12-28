@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<base href="/">
+<title>Help and troubleshooting | MyFlight</title>
+<meta name="description" content="Answers about MyFlight, the AI ATC add-on for MSFS 2020 and 2024: what you need, how it works, and what to do when something goes wrong.">
+<link rel="canonical" href="https://myflight.fly/help/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MyFlight">
+<meta property="og:title" content="Help and troubleshooting | MyFlight">
+<meta property="og:description" content="Answers about MyFlight, the AI ATC add-on for MSFS 2020 and 2024: what you need, how it works, and what to do when something goes wrong.">
+<meta property="og:url" content="https://myflight.fly/help/">
+<meta property="og:image" content="https://myflight.fly/img/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" type="image/png" href="img/icon-192.png" sizes="192x192">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="stylesheet" href="site.css?bf9f1cc9">
+</head>
+<body>
+<header class="top"><div class="wrap">
+<a class="home" href="./" aria-label="MyFlight, home"><img src="img/logo.png" alt="" width="394" height="149"></a>
+<nav aria-label="Main"><a href="./#pages">The app</a><a href="./#price">Price</a><a href="help/" aria-current="page">Help</a><a href="forum/" data-nav="forum">Forum</a></nav>
+<button class="btn" id="account" type="button">Sign in</button>
+</div></header>
+<main>
+<div data-view="help" id="help">
+<section class="hero help" style="padding-bottom:36px"><div class="wrap"><h1>Help</h1>
+<div class="find"><label for="find" class="soft">Search questions and problems</label><input class="field" id="find" type="search" autocomplete="off" placeholder="microphone, charts, slow" style="margin-top:8px"></div>
+<p id="none" class="soft" hidden style="margin-top:18px">Nothing matches. <a href="forum/">Ask in the forum</a>.</p></div></section>
+<section class="help" id="faq"><div class="wrap side"><h2 style="font-size:32px">Questions</h2><div class="qa">
+<details open><summary>Does it work with both MSFS 2020 and MSFS 2024?</summary><div>Yes, on a Windows 10 or 11 PC. It doesn't work on Xbox.</div></details>
+<details><summary>Is it free?</summary><div>Yes. You run the AI yourself with an app such as LM Studio. MyFlight Cloud, coming later, will be a paid option that runs the AI for you.</div></details>
+<details><summary>What does the AI do?</summary><div>Standard calls such as clearance, taxi and take-off don't need it. It's for everything else you say in your own words. ATC's instructions are checked against your flight before you hear them.</div></details>
+<details><summary>Do I have to speak every call?</summary><div>No. Most requests also have a button, in the app and on the overlay. You read instructions back by voice.</div></details>
+<details><summary>Which aircraft can I fly?</summary><div>Any aircraft in the simulator. MyFlight is made for airliners on instrument flight plans.</div></details>
+<details><summary>Does it work outside Australia?</summary><div>Yes, at airports around the world. Controllers use American wording in the United States and international wording elsewhere.</div></details>
+<details><summary>Can I use my SimBrief plan?</summary><div>Yes. Enter your SimBrief name in Settings, then press Import from SimBrief on the Preflight page. You can also load a .pln file.</div></details>
+<details><summary>Where does the live traffic come from?</summary><div>From public feeds of real aircraft positions. MyFlight shows them with the FSLTL base models, which you install yourself.</div></details>
+<details><summary>Does my voice leave my PC?</summary><div>No. Speech recognition, ATC's voices and your local AI all run on your PC. MyFlight goes online for weather, live aircraft, charts and the map.</div></details>
+<details><summary>Can I use it for real flying?</summary><div>No. MyFlight is for flight simulation only.</div></details>
+</div></div></section>
+<section class="help deep" id="trouble"><div class="wrap side"><h2 style="font-size:32px">Troubleshooting</h2><div class="qa">
+<details><summary>ATC doesn't hear me</summary><div><ol><li>Open Settings, Audio, and choose your microphone.</li><li>Hold the talk key until you've finished speaking. It's the key to the left of 1 unless you changed it.</li><li>Look at the Flight page. If your words are there but wrong, try a larger speech model in Settings, Performance.</li></ol></div></details>
+<details><summary>The top bar says "LLM down"</summary><div><ol><li>Open LM Studio, load your model and start its server.</li><li>Wait about ten seconds. The light turns green by itself.</li><li>Still red? Check that the address and model name in Settings, LLM match LM Studio.</li></ol></div></details>
+<details><summary>ATC takes a long time to answer</summary><div>The AI shares your graphics card with the simulator. Choose a lower preset in Settings, Performance, or a smaller model in LM Studio. Standard calls stay quick either way.</div></details>
+<details><summary>It says "Radio is off"</summary><div>Your aircraft has no power. Switch on the battery, ground power or the APU, and the avionics if your aircraft has that switch.</div></details>
+<details><summary>I called, but nobody answered</summary><div><ol><li>Check that COM1 is on the frequency shown on the Flight page.</li><li>If ATC is waiting for a readback, read that back first.</li><li>Say the station's name and your callsign, then your request.</li></ol></div></details>
+<details><summary>MyFlight doesn't connect to the simulator</summary><div>Start MSFS and load into a flight. MyFlight keeps trying and connects by itself. If it doesn't, restart MyFlight with the flight loaded.</div></details>
+<details><summary>There are no aircraft around me</summary><div><ol><li>Check that the FSLTL base models are in the Community folder of the simulator you're using.</li><li>Open Traffic, Settings, and turn live traffic on.</li><li>Restart MyFlight, then give it a few minutes. A small airport may have none right now.</li></ol></div></details>
+<details><summary>The Charts page is empty</summary><div>Sign in to ChartFox on the Account page. If you're signed in, that airport may have no charts there.</div></details>
+<details><summary>The Map is blank or old</summary><div>The Map needs the internet. Without it you see only the parts you've looked at before. When you're back online it fills in within five minutes.</div></details>
+<details><summary>I can't move or click the overlay</summary><div>It's locked. In the MyFlight window, open View and choose Unlock overlay.</div></details>
+<details><summary>Something else went wrong</summary><div>Post it in the <a href="forum/">forum</a> under Help. Say which simulator and aircraft you were in, the time, what you said and what ATC answered.</div></details>
+</div></div></section>
+</div>
+</main>
+<footer class="foot"><div class="wrap"><span style="margin-right:auto">For flight simulation only. Not affiliated with Microsoft or Asobo Studio.</span><a href="help/#faq">Questions</a><a href="help/#trouble">Troubleshooting</a><a href="forum/">Forum</a><a href="privacy/">Privacy</a><a href="terms/">Terms</a></div></footer>
+<dialog id="signin" aria-labelledby="signin-t"><h2 id="signin-t" style="font-size:25px" tabindex="-1"></h2><p class="soft" id="signin-p" style="margin-top:10px;overflow-wrap:anywhere"></p><div id="signin-b"></div></dialog>
+<script src="config.js?bf9f1cc9"></script>
+<script src="store.js?bf9f1cc9"></script>
+<script src="account.js?bf9f1cc9"></script>
+<script src="app.js?bf9f1cc9"></script>
+</body>
+</html>

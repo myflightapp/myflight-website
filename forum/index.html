@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<base href="/">
+<title>Forum | MyFlight</title>
+<meta name="description" content="Ask for help with MyFlight, report a problem or suggest what the AI ATC add-on for Microsoft Flight Simulator should do next.">
+<link rel="canonical" href="https://myflight.fly/forum/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MyFlight">
+<meta property="og:title" content="Forum | MyFlight">
+<meta property="og:description" content="Ask for help with MyFlight, report a problem or suggest what the AI ATC add-on for Microsoft Flight Simulator should do next.">
+<meta property="og:url" content="https://myflight.fly/forum/">
+<meta property="og:image" content="https://myflight.fly/img/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" type="image/png" href="img/icon-192.png" sizes="192x192">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="stylesheet" href="site.css?bf9f1cc9">
+</head>
+<body>
+<header class="top"><div class="wrap">
+<a class="home" href="./" aria-label="MyFlight, home"><img src="img/logo.png" alt="" width="394" height="149"></a>
+<nav aria-label="Main"><a href="./#pages">The app</a><a href="./#price">Price</a><a href="help/" data-nav="help">Help</a><a href="forum/" aria-current="page">Forum</a></nav>
+<button class="btn" id="account" type="button">Sign in</button>
+</div></header>
+<main>
+<div data-view="forum" id="forum">
+<section class="forum"><div class="wrap">
+<div id="flist"><h1 style="font-size:clamp(36px,4.6vw,56px)">Forum</h1>
+<p class="soft" style="margin-top:12px">Ask for help, report a problem or say what MyFlight should do next.</p>
+<div class="bar"><input class="field" id="fsearch" type="search" autocomplete="off" aria-label="Search topics" placeholder="Search topics"><button class="btn go" id="fnew" type="button">New topic</button></div>
+<div class="cats" id="fcats" role="group" aria-label="Show topics about"></div>
+<form id="ftopic" hidden>
+<label for="tcat">About<select class="field" id="tcat"></select></label>
+<label for="ttitle">Title<input class="field" id="ttitle" maxlength="120" required autocomplete="off"></label>
+<label for="tbody">Your post<textarea class="field" id="tbody" maxlength="5000" required></textarea></label>
+<div class="bar" style="margin:0"><button class="btn go" type="submit">Post topic</button><button class="btn" type="button" id="tcancel">Cancel</button></div></form>
+<div id="fnote" class="note">Loading topics</div><ul class="list" id="ftopics" hidden></ul></div>
+<div id="fone" hidden><button class="btn" type="button" id="fback">All topics</button><h1 id="fotitle" style="font-size:clamp(28px,3.6vw,42px);margin-top:24px;overflow-wrap:anywhere"></h1><div id="fposts" style="margin-top:22px"></div>
+<form id="freply"><label for="rbody">Your reply<textarea class="field" id="rbody" maxlength="5000" required></textarea></label><div><button class="btn go" type="submit">Post reply</button></div></form><p id="fone-note" class="err" role="status"></p></div>
+</div></section>
+</div>
+</main>
+<footer class="foot"><div class="wrap"><span style="margin-right:auto">For flight simulation only. Not affiliated with Microsoft or Asobo Studio.</span><a href="help/#faq">Questions</a><a href="help/#trouble">Troubleshooting</a><a href="forum/">Forum</a><a href="privacy/">Privacy</a><a href="terms/">Terms</a></div></footer>
+<dialog id="signin" aria-labelledby="signin-t"><h2 id="signin-t" style="font-size:25px" tabindex="-1"></h2><p class="soft" id="signin-p" style="margin-top:10px;overflow-wrap:anywhere"></p><div id="signin-b"></div></dialog>
+<script src="config.js?bf9f1cc9"></script>
+<script src="store.js?bf9f1cc9"></script>
+<script src="account.js?bf9f1cc9"></script>
+<script src="app.js?bf9f1cc9"></script>
+</body>
+</html>

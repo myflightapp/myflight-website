@@ -1,3 +1,3 @@
 # MyFlight website
 
-The files GitHub Pages serves. They are made in the MyFlight repository (`site/`, and `demo/` with `npm run build:demo`) and copied here, so make changes there.
+The files GitHub Pages serves. `site/build.py` in the MyFlight repository makes them, so make changes there.

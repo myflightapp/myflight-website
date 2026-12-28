@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://myflight.fly/sitemap.xml
