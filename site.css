@@ -73,6 +73,12 @@ section{padding-block:clamp(56px,7vw,92px);border-top:1px solid var(--rule)}sect
 .qa details>div{padding:0 0 20px;color:var(--soft);max-width:68ch}.qa ol,.qa ul{margin:8px 0 0;padding-left:22px}.qa li{margin-top:5px}
 .side{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:24px 64px}@media(max-width:860px){.side{grid-template-columns:minmax(0,1fr)}}
 
+.flights{border:0;min-height:70vh}.flights h1{font-size:clamp(36px,4.6vw,56px)}.flights .lead{margin-top:12px;max-width:64ch}
+.fl{list-style:none;margin:26px 0 0;padding:0;border-top:1px solid var(--line)}.fl li{display:flex;flex-wrap:wrap;gap:4px 24px;align-items:center;justify-content:space-between;padding:16px 6px;border-bottom:1px solid var(--line)}.fl li>div{flex:1 1 300px}.fl b{font-size:18px;overflow-wrap:anywhere;margin-right:14px}.fl .way{color:var(--cyan);font-size:16px;white-space:nowrap}.fl small{display:block;margin-top:3px;color:var(--dim);font-size:14.5px}.fl .acts{display:flex;gap:0 20px}
+.flform h2{font-size:26px}.flform .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(190px,100%),1fr));gap:14px 18px}.flform small{display:block;margin-top:5px;color:var(--dim);font-size:14px;font-weight:400}.flform input[readonly]{color:var(--soft);background:var(--deep)}
+.plan{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;padding:14px 16px;border:1px dashed var(--line);border-radius:12px}.plan span{color:var(--soft);overflow-wrap:anywhere}
+.flform details{border:1px solid var(--line);border-radius:12px;padding:0 16px}.flform summary{padding:14px 0;font-weight:600;cursor:pointer}.flform details[open]{padding-bottom:18px}
+
 .forum{border:0;min-height:70vh}.bar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:26px}.bar .field{flex:1 1 240px;width:auto}
 .cats{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0}.cats button{min-height:44px;padding:7px 16px;border:1px solid var(--line);border-radius:99px;background:none;color:var(--soft);font:600 15px/1.3 inherit;font-family:inherit;cursor:pointer}.cats button[aria-pressed=true]{background:#0f2a33;border-color:rgb(56 210 240/35%);color:var(--cyan)}
 .list{list-style:none;margin:24px 0 0;padding:0;border-top:1px solid var(--line)}.list button{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:3px 14px;width:100%;text-align:left;padding:16px 6px;border:0;border-bottom:1px solid var(--line);background:none;color:inherit;font:inherit;cursor:pointer}.list button:hover{background:var(--card)}

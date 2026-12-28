@@ -2,7 +2,7 @@
 // storage of a Claude page (preview). forum.js knows only the functions returned here:
 //   me() -> {id, name, moderator, email} | null    signOut()
 //   Supabase only: signUp, logIn, resend, forgot, newPassword, rename, newsletter,
-//   setNewsletter, setPhoto, removeAccount, arrived (used by account.js), removePhotoOf
+//   flights, saveFlight, removeFlight (flights.js), setNewsletter, setPhoto, removeAccount, arrived (used by account.js), removePhotoOf
 // A photo is an address, or "" without one.
 //   topics() -> [{id, title, body, cat, by, name, mod, at, replies, last}]
 //   replies(topicId) -> [{id, body, by, name, mod, at}]   mod: the author is a moderator
@@ -58,6 +58,11 @@
       rename: async (name) => must(await sb.from('profiles').update({ display_name: name }).eq('id', user.id)),
       newsletter: async () => must(await sb.from('email_preferences').select('marketing').eq('user_id', user.id).single()).marketing,
       setNewsletter: async (marketing) => must(await sb.from('email_preferences').update({ marketing }).eq('user_id', user.id)),
+      flights: async () => must(await sb.from('flights').select('id, name, departure, destination, cruise_altitude_ft, callsign, departure_runway, sid, arrival_runway, star, approach, pln_name')
+        .order('updated_at', { ascending: false })),
+      // A new one, or the one with this id.
+      saveFlight: async (values, id) => must(await (id ? sb.from('flights').update(values).eq('id', id) : sb.from('flights').insert(values))),
+      removeFlight: async (id) => must(await sb.from('flights').delete().eq('id', id)),
       // A picture (JPEG blob), or null to take it away. Gives the new address.
       setPhoto: async (blob) => {
         const mine = sb.storage.from('avatars');

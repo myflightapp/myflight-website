@@ -175,7 +175,7 @@
       link('Change password', choosePassword), link('Delete account', remove)));
   }
 
-  const remove = () => show('Delete your account?', 'Your name, photo, email address and newsletter choice are deleted, and so is everything you wrote in the forum, with the replies to your topics. This can\u2019t be undone.',
+  const remove = () => show('Delete your account?', 'Your name, photo, email address, saved flights and newsletter choice are deleted, and so is everything you wrote in the forum, with the replies to your topics. This can\u2019t be undone.',
     form('Delete my account', async () => {
       await store.removeAccount();
       show('Account deleted', 'Everything that belonged to it is gone.', el('div', { className: 'row' }, close()));

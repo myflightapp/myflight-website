@@ -136,15 +136,17 @@
       store = await Promise.race([openStore(), late]).catch(() => null);
       if (store) {
         me = await store.me();
-        store.onChange(async () => { me = await store.me(); account.update(store, me); if ($('forum')) draw(); });
+        store.onChange(async () => { me = await store.me(); account.update(store, me); window.flights?.update(store, me); if ($('forum')) draw(); });
       }
       account.update(store, me);
+      window.flights?.update(store, me);
       const how = await store?.arrived?.();
       if (how) account.arrived(how);
     }
     const ready = () => (starting ||= start());
     const ask = async (what) => { await ready(); account.open(what); };
     $('account').onclick = () => ask();
+    if ($('flsign')) $('flsign').onclick = () => ask();
     if (!$('forum')) return { ready, ask };
 
     function draw() {
