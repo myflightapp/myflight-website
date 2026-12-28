@@ -102,9 +102,6 @@
     stage('Clearance');
   }
 
-  // --- Guides: on a phone the menu starts closed ---------------------------------------
-  if (innerWidth <= 860) document.querySelector('.docs .menu')?.removeAttribute('open');
-
   // --- Help search -------------------------------------------------------------------
   if ($('find')) $('find').oninput = () => {
     const words = $('find').value.toLowerCase().split(/\s+/).filter(Boolean);
