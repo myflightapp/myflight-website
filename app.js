@@ -152,7 +152,7 @@
       const words = $('fsearch').value.toLowerCase().split(/\s+/).filter(Boolean);
       const shown = topics.filter((t) => (!cat || t.cat === cat)
         && words.every((w) => `${t.title} ${t.body} ${t.name}`.toLowerCase().includes(w)));
-      $('ftopics').replaceChildren(...shown.map((t) => el('li', {}, el('button', { type: 'button', onclick: () => openTopic(t) },
+      $('ftopics').replaceChildren(...shown.map((t) => el('li', {}, el('button', { type: 'button', onclick: () => openTopic(t) }, account.face(t),
         el('b', { textContent: t.title }),
         el('small', {}, `${CATS[t.cat] || 'Help'} \u00b7 ${t.name} `, ...badge(t), ` \u00b7 ${ago(t.last)}`),
         el('span', { className: 'n', textContent: t.replies === 1 ? '1 reply' : `${t.replies} replies` })))));
@@ -167,17 +167,20 @@
       if (store) await refresh(); else draw();
     }
     const mayRemove = (p) => me && (me.moderator || me.id === p.by);
-    function remover(p, act) {
-      const b = el('button', { type: 'button', textContent: 'Delete' });
+    function remover(p, act, label = 'Delete') {
+      const b = el('button', { type: 'button', textContent: label });
       b.onclick = async () => {
-        if (b.textContent === 'Delete') { b.textContent = 'Delete for good?'; setTimeout(() => (b.textContent = 'Delete'), 4000); return; }
+        if (b.textContent === label) { b.textContent = label === 'Delete' ? 'Delete for good?' : 'Remove it?'; setTimeout(() => (b.textContent = label), 4000); return; }
         try { await act(); } catch { $('fone-note').textContent = 'That couldn\u2019t be deleted. Try again.'; }
       };
       return mayRemove(p) ? [b] : [];
     }
+    // A moderator can take away somebody's photo.
+    const photoRemover = (p) => (me?.moderator && p.photo && p.by !== me.id
+      ? [remover(p, async () => { await store.removePhotoOf(p.by); back(); }, 'Remove photo')[0]] : []);
     const badge = (p) => (p.mod ? [el('span', { className: 'mod', textContent: 'Moderator' })] : []);
     const post = (p, act) => el('article', { className: p.mod ? 'post by-mod' : 'post' },
-      el('header', {}, el('b', { textContent: p.name }), ...badge(p), el('span', { textContent: ago(p.at) }), ...remover(p, act)),
+      el('header', {}, account.face(p), el('b', { textContent: p.name }), ...badge(p), el('span', { textContent: ago(p.at) }), el('span', { className: 'acts' }, ...photoRemover(p), ...remover(p, act))),
       el('p', { textContent: p.body }));
     async function openTopic(t) {
       opened = t;

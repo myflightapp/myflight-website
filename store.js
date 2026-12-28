@@ -2,7 +2,8 @@
 // storage of a Claude page (preview). forum.js knows only the functions returned here:
 //   me() -> {id, name, moderator, email} | null    signOut()
 //   Supabase only: signUp, logIn, resend, forgot, newPassword, rename, newsletter,
-//   setNewsletter, removeAccount, arrived (used by account.js)
+//   setNewsletter, setPhoto, removeAccount, arrived (used by account.js), removePhotoOf
+// A photo is an address, or "" without one.
 //   topics() -> [{id, title, body, cat, by, name, mod, at, replies, last}]
 //   replies(topicId) -> [{id, body, by, name, mod, at}]   mod: the author is a moderator
 //   addTopic({title, body, cat}) -> id        addReply(topicId, body)
@@ -28,9 +29,12 @@
     const sb = window.supabase.createClient(cfg.supabaseUrl, cfg.supabaseKey, { auth: { flowType: 'pkce' } });
     let recovery = false;
     sb.auth.onAuthStateChange((event) => { if (event === 'PASSWORD_RECOVERY') recovery = true; });
+    // "" without a photo. The time in the address makes a new photo a new address.
+    const photo = (id, p) => (p?.avatar_at ? `${cfg.supabaseUrl}/storage/v1/object/public/avatars/${id}.jpg?v=${Date.parse(p.avatar_at)}` : '');
+    const file = (id) => `${id}.jpg`;
     const topicRow = (t) => ({
       id: t.id, title: t.title, body: t.body, cat: t.category, by: t.author_id,
-      name: t.profiles?.display_name || 'Pilot', mod: t.profiles?.role === 'moderator', at: Date.parse(t.created_at),
+      name: t.profiles?.display_name || 'Pilot', mod: t.profiles?.role === 'moderator', photo: photo(t.author_id, t.profiles), at: Date.parse(t.created_at),
       replies: t.reply_count, last: Date.parse(t.last_activity_at),
     });
     let user = null;
@@ -38,8 +42,9 @@
       const { data } = await sb.auth.getSession();
       if (!data.session) return (user = null);
       const id = data.session.user.id;
-      const p = must(await sb.from('profiles').select('display_name, role').eq('id', id).maybeSingle());
-      return (user = { id, name: p?.display_name || 'Pilot', moderator: p?.role === 'moderator', email: data.session.user.email });
+      const p = must(await sb.from('profiles').select('*').eq('id', id).maybeSingle());
+      return (user = { id, name: p?.display_name || 'Pilot', moderator: p?.role === 'moderator', email: data.session.user.email,
+        photo: photo(id, p), photos: !!p && 'avatar_at' in p });
     }
     return {
       kind: 'supabase', me,
@@ -53,7 +58,22 @@
       rename: async (name) => must(await sb.from('profiles').update({ display_name: name }).eq('id', user.id)),
       newsletter: async () => must(await sb.from('email_preferences').select('marketing').eq('user_id', user.id).single()).marketing,
       setNewsletter: async (marketing) => must(await sb.from('email_preferences').update({ marketing }).eq('user_id', user.id)),
-      removeAccount: async () => { must(await sb.rpc('delete_my_account')); await sb.auth.signOut({ scope: 'local' }); },
+      // A picture (JPEG blob), or null to take it away. Gives the new address.
+      setPhoto: async (blob) => {
+        const mine = sb.storage.from('avatars');
+        if (blob) must(await mine.upload(file(user.id), blob, { upsert: true, contentType: 'image/jpeg', cacheControl: '3600' }));
+        else must(await mine.remove([file(user.id)]));
+        const at = blob ? new Date().toISOString() : null;
+        must(await sb.from('profiles').update({ avatar_at: at }).eq('id', user.id));
+        return photo(user.id, { avatar_at: at });
+      },
+      removePhotoOf: async (id) => { must(await sb.storage.from('avatars').remove([file(id)])); must(await sb.rpc('remove_photo_of', { member: id })); },
+      // The photo first: it would stay behind, because the database cannot delete a file.
+      removeAccount: async () => {
+        if (user.photos) must(await sb.storage.from('avatars').remove([file(user.id)]));
+        must(await sb.rpc('delete_my_account'));
+        await sb.auth.signOut({ scope: 'local' });
+      },
       // How this visit began, when it began with a link from an e-mail.
       arrived: async () => {
         const { data } = await sb.auth.getSession(); // waits until the code was used
@@ -65,11 +85,11 @@
       },
       // This browser only: without a scope Supabase signs the user out of the app too.
       signOut: () => sb.auth.signOut({ scope: 'local' }),
-      topics: async () => must(await sb.from('topics').select('*, profiles(display_name, role)')
+      topics: async () => must(await sb.from('topics').select('*, profiles(*)')
         .order('last_activity_at', { ascending: false }).limit(200)).map(topicRow),
-      replies: async (id) => must(await sb.from('replies').select('*, profiles(display_name, role)')
+      replies: async (id) => must(await sb.from('replies').select('*, profiles(*)')
         .eq('topic_id', id).order('created_at').limit(500))
-        .map((r) => ({ id: r.id, body: r.body, by: r.author_id, name: r.profiles?.display_name || 'Pilot', mod: r.profiles?.role === 'moderator', at: Date.parse(r.created_at) })),
+        .map((r) => ({ id: r.id, body: r.body, by: r.author_id, name: r.profiles?.display_name || 'Pilot', mod: r.profiles?.role === 'moderator', photo: photo(r.author_id, r.profiles), at: Date.parse(r.created_at) })),
       addTopic: async (t) => must(await sb.from('topics')
         .insert({ title: t.title, body: t.body, category: t.cat }).select('id').single()).id,
       addReply: async (id, body) => must(await sb.from('replies').insert({ topic_id: id, body })),

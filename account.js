@@ -20,6 +20,58 @@
   };
   const said = (error) => SAY[error.code] || 'That didn\u2019t work. Check your connection and try again.';
 
+  /** A round photo, or the first letter of the name without one (or when it fails to load). */
+  function face(who, big) {
+    const f = el('span', { className: big ? 'face big' : 'face' }, (who.name.trim()[0] || 'P').toUpperCase());
+    f.setAttribute('aria-hidden', 'true');
+    if (who.photo) {
+      const img = el('img', { src: who.photo, alt: '' });
+      img.onerror = () => img.remove();
+      f.append(img);
+    }
+    return f;
+  }
+
+  const PHOTO_PX = 256;
+  /** The middle square of a picture, small, as a JPEG. Where it was taken is left out. */
+  async function smaller(picked) {
+    const picture = await createImageBitmap(picked, { imageOrientation: 'from-image' });
+    const side = Math.min(picture.width, picture.height);
+    const canvas = el('canvas', { width: PHOTO_PX, height: PHOTO_PX }), pen = canvas.getContext('2d');
+    pen.fillStyle = '#141b24';
+    pen.fillRect(0, 0, PHOTO_PX, PHOTO_PX);
+    pen.imageSmoothingQuality = 'high';
+    pen.drawImage(picture, (picture.width - side) / 2, (picture.height - side) / 2, side, side, 0, 0, PHOTO_PX, PHOTO_PX);
+    return new Promise((ok, no) => canvas.toBlob((blob) => (blob ? ok(blob) : no(new Error('no picture'))), 'image/jpeg', 0.85));
+  }
+
+  /** The photo with its buttons. A choice is saved at once. */
+  function photoRow() {
+    const row = el('div', { className: 'photo' }), note = el('small', { className: 'err' });
+    note.setAttribute('role', 'status');
+    const pick = el('input', { type: 'file', accept: 'image/*', hidden: true, id: 'photo-file' });
+    const save = async (make, failed) => {
+      note.textContent = '';
+      for (const b of row.querySelectorAll('button')) b.disabled = true;
+      try { me = { ...me, photo: await store.setPhoto(await make()) }; label(); } catch { note.textContent = failed; }
+      draw();
+    };
+    pick.onchange = async () => {
+      const picked = pick.files[0];
+      pick.value = '';
+      if (!picked) return;
+      let blob;
+      try { blob = await smaller(picked); } catch { note.textContent = 'We can\u2019t read that file. Choose a JPG, PNG or WebP picture.'; return; }
+      save(() => blob, 'The photo wasn\u2019t saved. Check your connection and try again.');
+    };
+    const draw = () => row.replaceChildren(face(me, true), el('div', {},
+      el('div', { className: 'more flat' }, link(me.photo ? 'Change photo' : 'Add a photo', () => pick.click()),
+        ...(me.photo ? [link('Remove photo', () => save(() => null, 'The photo wasn\u2019t removed. Try again.'))] : [])),
+      el('small', { textContent: 'Everyone can see it on the forum.' }), note), pick);
+    draw();
+    return row;
+  }
+
   const box = $('signin'), body = $('signin-b');
   let store = null, me = null;
 
@@ -118,20 +170,24 @@
       f.querySelector('[type=submit]').textContent = 'Saved';
       setTimeout(() => { f.querySelector('[type=submit]').textContent = 'Save'; }, 2000);
     }, nameField(me.name), ...(wants === null ? [] : [newsletter(wants)]));
-    show('Your account', me.email, f, el('p', { className: 'more' },
+    show('Your account', me.email, ...(me.photos ? [photoRow()] : []), f, el('p', { className: 'more' },
       link('Sign out', async () => { await store.signOut(); box.close(); }),
       link('Change password', choosePassword), link('Delete account', remove)));
   }
 
-  const remove = () => show('Delete your account?', 'Your name, email address and newsletter choice are deleted, and so is everything you wrote in the forum, with the replies to your topics. This can\u2019t be undone.',
+  const remove = () => show('Delete your account?', 'Your name, photo, email address and newsletter choice are deleted, and so is everything you wrote in the forum, with the replies to your topics. This can\u2019t be undone.',
     form('Delete my account', async () => {
       await store.removeAccount();
       show('Account deleted', 'Everything that belonged to it is gone.', el('div', { className: 'row' }, close()));
     }));
 
-  function label() { $('account').textContent = me && store.kind === 'supabase' ? me.name : 'Sign in'; }
+  function label() {
+    const signedIn = me && store.kind === 'supabase';
+    $('account').replaceChildren(...(signedIn ? [face(me), el('span', { textContent: me.name })] : ['Sign in']));
+  }
 
   window.account = {
+    face,
     /** Tell the dialog which store there is and who is signed in. */
     update(nextStore, user) {
       store = nextStore; me = user;
