@@ -3,8 +3,8 @@
 //   me() -> {id, name, moderator, email} | null    signOut()
 //   Supabase only: signUp, logIn, resend, forgot, newPassword, rename, newsletter,
 //   setNewsletter, removeAccount, arrived (used by account.js)
-//   topics() -> [{id, title, body, cat, by, name, at, replies, last}]
-//   replies(topicId) -> [{id, body, by, name, at}]
+//   topics() -> [{id, title, body, cat, by, name, mod, at, replies, last}]
+//   replies(topicId) -> [{id, body, by, name, mod, at}]   mod: the author is a moderator
 //   addTopic({title, body, cat}) -> id        addReply(topicId, body)
 //   removeTopic(id)   removeReply(topicId, id)   onChange(fn)
 {
@@ -30,7 +30,7 @@
     sb.auth.onAuthStateChange((event) => { if (event === 'PASSWORD_RECOVERY') recovery = true; });
     const topicRow = (t) => ({
       id: t.id, title: t.title, body: t.body, cat: t.category, by: t.author_id,
-      name: t.profiles?.display_name || 'Pilot', at: Date.parse(t.created_at),
+      name: t.profiles?.display_name || 'Pilot', mod: t.profiles?.role === 'moderator', at: Date.parse(t.created_at),
       replies: t.reply_count, last: Date.parse(t.last_activity_at),
     });
     let user = null;
@@ -65,11 +65,11 @@
       },
       // This browser only: without a scope Supabase signs the user out of the app too.
       signOut: () => sb.auth.signOut({ scope: 'local' }),
-      topics: async () => must(await sb.from('topics').select('*, profiles(display_name)')
+      topics: async () => must(await sb.from('topics').select('*, profiles(display_name, role)')
         .order('last_activity_at', { ascending: false }).limit(200)).map(topicRow),
-      replies: async (id) => must(await sb.from('replies').select('*, profiles(display_name)')
+      replies: async (id) => must(await sb.from('replies').select('*, profiles(display_name, role)')
         .eq('topic_id', id).order('created_at').limit(500))
-        .map((r) => ({ id: r.id, body: r.body, by: r.author_id, name: r.profiles?.display_name || 'Pilot', at: Date.parse(r.created_at) })),
+        .map((r) => ({ id: r.id, body: r.body, by: r.author_id, name: r.profiles?.display_name || 'Pilot', mod: r.profiles?.role === 'moderator', at: Date.parse(r.created_at) })),
       addTopic: async (t) => must(await sb.from('topics')
         .insert({ title: t.title, body: t.body, category: t.cat }).select('id').single()).id,
       addReply: async (id, body) => must(await sb.from('replies').insert({ topic_id: id, body })),

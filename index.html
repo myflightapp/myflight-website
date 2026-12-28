@@ -4,6 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>MyFlight</title>
+<link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" type="image/png" href="img/icon-192.png" sizes="192x192">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <meta name="claude:search" content="The website of MyFlight, an AI air traffic control add-on for Microsoft Flight Simulator 2020 and 2024. A working copy of the app runs in the page on a sample flight, with both overlays; it also shows how a flight sounds, live traffic, what you need and what it costs, with a help page (questions and troubleshooting) and a community forum. Dark product landing page with cyan accents.">
 <meta name="description" content="AI air traffic control for Microsoft Flight Simulator 2020 and 2024. Hold a key, say your call, and the controller for that frequency answers.">
 <style>
@@ -211,6 +214,8 @@ section{padding-block:clamp(56px,7vw,92px);border-top:1px solid var(--rule)}sect
 .note{margin-top:24px;padding:16px 18px;background:var(--card);border:1px solid var(--line);border-radius:12px;color:var(--soft)}.err{color:var(--bad)}
 .post{padding:20px 0;border-top:1px solid var(--line)}.post header{display:flex;flex-wrap:wrap;gap:2px 14px;align-items:center;font-size:15px;color:var(--dim)}.post header b{color:var(--ink)}.post p{margin-top:8px;white-space:pre-wrap;overflow-wrap:anywhere;max-width:72ch}
 .post header button{margin-left:auto;border:0;background:none;color:var(--dim);font:inherit;min-height:44px;cursor:pointer;text-decoration:underline}
+.mod{display:inline-block;padding:1px 9px;border:1px solid rgb(56 210 240/35%);border-radius:99px;background:#0f2a33;color:var(--cyan);font-size:12.5px;font-weight:700;line-height:1.5}
+.list .mod{margin-inline:3px}.by-mod{margin-block:10px;padding-inline:18px;border:1px solid rgb(56 210 240/35%);border-left:3px solid var(--cyan);border-radius:10px;background:#0d1a22}.by-mod header b{color:var(--cyan)}
 form{display:flex;flex-direction:column;gap:14px;margin-top:22px;max-width:720px}form label{font-weight:600}form label .field{margin-top:7px;display:block;font-weight:400}textarea.field{min-height:130px;resize:vertical}
 dialog{border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);width:min(440px,calc(100vw - 32px));padding:26px}dialog::backdrop{background:rgb(0 0 0/60%)}dialog .row{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
 dialog{max-height:calc(100dvh - 32px);overflow:auto}dialog h2{outline:0}dialog form{margin-top:18px}dialog form .row{margin-top:2px}dialog small{display:block;margin-top:5px;color:var(--dim);font-size:14px;font-weight:400;line-height:1.45}dialog .err:empty,dialog .soft:empty{display:none}

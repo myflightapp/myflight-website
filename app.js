@@ -156,7 +156,7 @@
         && words.every((w) => `${t.title} ${t.body} ${t.name}`.toLowerCase().includes(w)));
       $('ftopics').replaceChildren(...shown.map((t) => el('li', {}, el('button', { type: 'button', onclick: () => openTopic(t) },
         el('b', { textContent: t.title }),
-        el('small', { textContent: `${CATS[t.cat] || 'Help'} \u00b7 ${t.name} \u00b7 ${ago(t.last)}` }),
+        el('small', {}, `${CATS[t.cat] || 'Help'} \u00b7 ${t.name} `, ...badge(t), ` \u00b7 ${ago(t.last)}`),
         el('span', { className: 'n', textContent: t.replies === 1 ? '1 reply' : `${t.replies} replies` })))));
       $('ftopics').hidden = !shown.length;
       note(shown.length ? '' : topics.length ? 'No topics match.' : 'No topics yet. Start the first one.');
@@ -177,8 +177,9 @@
       };
       return mayRemove(p) ? [b] : [];
     }
-    const post = (p, act) => el('article', { className: 'post' },
-      el('header', {}, el('b', { textContent: p.name }), el('span', { textContent: ago(p.at) }), ...remover(p, act)),
+    const badge = (p) => (p.mod ? [el('span', { className: 'mod', textContent: 'Moderator' })] : []);
+    const post = (p, act) => el('article', { className: p.mod ? 'post by-mod' : 'post' },
+      el('header', {}, el('b', { textContent: p.name }), ...badge(p), el('span', { textContent: ago(p.at) }), ...remover(p, act)),
       el('p', { textContent: p.body }));
     async function openTopic(t) {
       opened = t;
