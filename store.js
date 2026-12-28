@@ -1,6 +1,8 @@
 // One interface, two places to keep the forum: Supabase (accounts, your own site) or the
 // storage of a Claude page (preview). forum.js knows only the functions returned here:
-//   me() -> {id, name, moderator} | null      signIn(provider)   signOut()
+//   me() -> {id, name, moderator, email} | null    signOut()
+//   Supabase only: signUp, logIn, resend, forgot, newPassword, rename, newsletter,
+//   setNewsletter, removeAccount, arrived (used by account.js)
 //   topics() -> [{id, title, body, cat, by, name, at, replies, last}]
 //   replies(topicId) -> [{id, body, by, name, at}]
 //   addTopic({title, body, cat}) -> id        addReply(topicId, body)
@@ -12,11 +14,20 @@
     s.src = src; s.onload = ok; s.onerror = () => no(new Error('Could not load ' + src));
     document.head.append(s);
   });
-  const must = ({ data, error }) => { if (error) throw new Error(error.message); return data; };
+  const must = ({ data, error }) => {
+    if (error) throw Object.assign(new Error(error.message), { code: error.code });
+    return data;
+  };
 
   async function supabaseStore() {
-    await load('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js');
+    await load('vendor/supabase-2.120.0.js');
+    const here = location.origin + location.pathname;
+    // Read before the client starts: it takes the code out of the address.
+    const params = new URLSearchParams(location.search);
+    const code = params.has('code'), refused = params.has('error');
     const sb = window.supabase.createClient(cfg.supabaseUrl, cfg.supabaseKey, { auth: { flowType: 'pkce' } });
+    let recovery = false;
+    sb.auth.onAuthStateChange((event) => { if (event === 'PASSWORD_RECOVERY') recovery = true; });
     const topicRow = (t) => ({
       id: t.id, title: t.title, body: t.body, cat: t.category, by: t.author_id,
       name: t.profiles?.display_name || 'Pilot', at: Date.parse(t.created_at),
@@ -28,13 +39,30 @@
       if (!data.session) return (user = null);
       const id = data.session.user.id;
       const p = must(await sb.from('profiles').select('display_name, role').eq('id', id).maybeSingle());
-      return (user = { id, name: p?.display_name || 'Pilot', moderator: p?.role === 'moderator' });
+      return (user = { id, name: p?.display_name || 'Pilot', moderator: p?.role === 'moderator', email: data.session.user.email });
     }
     return {
-      kind: 'supabase', providers: cfg.providers, me,
-      signIn: async (provider) => must(await sb.auth.signInWithOAuth({
-        provider, options: { redirectTo: location.origin + location.pathname },
+      kind: 'supabase', me,
+      signUp: async ({ email, password, name, marketing }) => must(await sb.auth.signUp({
+        email, password, options: { emailRedirectTo: here, data: { user_name: name, marketing } },
       })),
+      logIn: async (email, password) => must(await sb.auth.signInWithPassword({ email, password })),
+      resend: async (email) => must(await sb.auth.resend({ type: 'signup', email, options: { emailRedirectTo: here } })),
+      forgot: async (email) => must(await sb.auth.resetPasswordForEmail(email, { redirectTo: here })),
+      newPassword: async (password) => must(await sb.auth.updateUser({ password })),
+      rename: async (name) => must(await sb.from('profiles').update({ display_name: name }).eq('id', user.id)),
+      newsletter: async () => must(await sb.from('email_preferences').select('marketing').eq('user_id', user.id).single()).marketing,
+      setNewsletter: async (marketing) => must(await sb.from('email_preferences').update({ marketing }).eq('user_id', user.id)),
+      removeAccount: async () => { must(await sb.rpc('delete_my_account')); await sb.auth.signOut({ scope: 'local' }); },
+      // How this visit began, when it began with a link from an e-mail.
+      arrived: async () => {
+        const { data } = await sb.auth.getSession(); // waits until the code was used
+        if (code || refused) history.replaceState(null, '', here);
+        if (recovery) return 'recovery';
+        if (refused) return 'expired';
+        if (code) return data.session ? 'confirmed' : 'elsewhere';
+        return null;
+      },
       // This browser only: without a scope Supabase signs the user out of the app too.
       signOut: () => sb.auth.signOut({ scope: 'local' }),
       topics: async () => must(await sb.from('topics').select('*, profiles(display_name)')
@@ -65,10 +93,10 @@
     const newId = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
     const canWrite = await user.can('data.write');
     return {
-      kind: 'claude', providers: [],
+      kind: 'claude',
       me: async () => (id && canWrite !== false
         ? { id, name: (await user.profiles([id]))[id]?.name || 'You', moderator: await user.isOwner() } : null),
-      signIn: async () => {}, signOut: async () => {},
+      signOut: async () => {},
       topics: async () => names(rows(await db.collection('topics').orderBy('last', 'desc').limit(200).get())),
       replies: async (t) => names(rows(await db.collection(`topics/${t}/replies`).orderBy('at').limit(500).get())),
       addTopic: async (t) => {

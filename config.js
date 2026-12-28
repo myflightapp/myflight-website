@@ -1,10 +1,9 @@
-// Where accounts and the forum live.
-// Empty: the forum uses the storage of this Claude page (a preview; only you can post).
-// On your own site: fill both in from Supabase, Project Settings, API keys.
-// The publishable key is meant to be public. Never put the secret key here.
+// Where accounts and the forum live. Without the two Supabase values nobody can sign in.
+// Both values come from Supabase, Project Settings, API Keys. The publishable key is meant
+// to be public. Never put the secret key here.
 window.MYFLIGHT = {
-  supabaseUrl: '',
-  supabaseKey: '',
-  // Sign-in buttons to show, as switched on in Supabase, Authentication, Providers.
-  providers: ['discord', 'google'],
+  supabaseUrl: 'https://cuhxgclkihpmmhtceyno.supabase.co',
+  supabaseKey: 'sb_publishable_eIcMJ2KxUb9SpaZUKoeqqg_0Dx-3wdN',
+  // The address people write to; shown in the privacy policy and the terms.
+  contact: 'support@myflight.fly',
 };

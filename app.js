@@ -10,6 +10,8 @@
   const views = [...document.querySelectorAll('[data-view]')];
   function route() {
     const id = location.hash.slice(1) || 'top';
+    // The app's "Create an account" opens the site here.
+    if (id === 'signup') forum.ask('signup');
     const target = $(id) || $('top');
     const view = target.closest('[data-view]') || views[0];
     for (const v of views) v.hidden = v !== view;
@@ -139,13 +141,11 @@
       store = await Promise.race([openStore(), late]).catch(() => null);
       if (store) {
         me = await store.me();
-        store.onChange(async () => { me = await store.me(); account(); draw(); });
+        store.onChange(async () => { me = await store.me(); account.update(store, me); draw(); });
       }
-      account();
-    }
-    function account() {
-      $('account').textContent = me && store.kind === 'supabase' ? me.name : 'Sign in';
-      $('account').hidden = store?.kind === 'claude' && !!me;
+      account.update(store, me);
+      const how = await store?.arrived?.();
+      if (how) account.arrived(how);
     }
     const ready = () => (starting ||= start());
 
@@ -233,33 +233,15 @@
     };
     $('fback').onclick = back;
 
-    // --- Sign in ---
-    const box = $('signin');
-    const close = () => el('button', { type: 'button', className: 'btn', textContent: 'Close', onclick: () => box.close() });
-    async function ask() {
-      await ready();
-      const names = { discord: 'Discord', google: 'Google', github: 'GitHub' };
-      if (me && store.kind === 'supabase') {
-        $('signin-t').textContent = me.name;
-        $('signin-p').textContent = 'You\u2019re signed in. The same account works in the MyFlight app.';
-        $('signin-b').replaceChildren(el('button', { type: 'button', className: 'btn', textContent: 'Sign out', onclick: async () => { await store.signOut(); box.close(); } }), close());
-      } else if (store?.providers.length) {
-        $('signin-t').textContent = 'Sign in to MyFlight';
-        $('signin-p').textContent = 'One account for the forum and the app.';
-        $('signin-b').replaceChildren(...store.providers.map((p) => el('button', {
-          type: 'button', className: 'btn go', textContent: `Continue with ${names[p] || p}`,
-          onclick: () => store.signIn(p).catch(() => { $('signin-p').textContent = 'Sign-in didn\u2019t start. Try again.'; }),
-        })), close());
-      } else {
-        $('signin-t').textContent = 'Accounts open with the beta';
-        $('signin-p').textContent = 'You\u2019ll use one account for the forum and the app. You won\u2019t need it to fly.';
-        $('signin-b').replaceChildren(close());
-      }
-      box.showModal();
-    }
-    $('account').onclick = ask;
-    return { open, ready };
+    const ask = async (what) => { await ready(); account.open(what); };
+    $('account').onclick = () => ask();
+    return { open, ready, ask };
   })();
+
+  for (const a of document.querySelectorAll('[data-contact]')) {
+    const { contact } = window.MYFLIGHT;
+    if (contact) a.replaceChildren(el('a', { href: `mailto:${contact}`, textContent: contact }));
+  }
 
   addEventListener('hashchange', route);
   route();

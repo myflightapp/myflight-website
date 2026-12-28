@@ -6,8 +6,8 @@
 <title>MyFlight</title>
 <meta name="claude:search" content="The website of MyFlight, an AI air traffic control add-on for Microsoft Flight Simulator 2020 and 2024. A working copy of the app runs in the page on a sample flight, with both overlays; it also shows how a flight sounds, live traffic, what you need and what it costs, with a help page (questions and troubleshooting) and a community forum. Dark product landing page with cyan accents.">
 <meta name="description" content="AI air traffic control for Microsoft Flight Simulator 2020 and 2024. Hold a key, say your call, and the controller for that frequency answers.">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;700&display=swap">
 <style>
+@font-face{font-family:Manrope;font-weight:400;font-display:swap;src:url(fonts/manrope-latin-400-normal.woff2)}@font-face{font-family:Manrope;font-weight:500;font-display:swap;src:url(fonts/manrope-latin-500-normal.woff2)}@font-face{font-family:Manrope;font-weight:600;font-display:swap;src:url(fonts/manrope-latin-600-normal.woff2)}@font-face{font-family:Manrope;font-weight:700;font-display:swap;src:url(fonts/manrope-latin-700-normal.woff2)}@font-face{font-family:Manrope;font-weight:800;font-display:swap;src:url(fonts/manrope-latin-800-normal.woff2)}@font-face{font-family:'JetBrains Mono';font-weight:400;font-display:swap;src:url(fonts/jetbrains-mono-latin-400-normal.woff2)}@font-face{font-family:'JetBrains Mono';font-weight:700;font-display:swap;src:url(fonts/jetbrains-mono-latin-700-normal.woff2)}
 /* The app's own palette (tokens.css): one dark theme, as in MyFlight. */
 :root{color-scheme:dark;--bg:#0a0e13;--deep:#0d1218;--card:#11171f;--card2:#141b24;--line:#222d3a;--rule:#1e2834;--ink:#e7edf4;--soft:#a3b0bf;--dim:#8896a6;--cyan:#38d2f0;--on:#06232b;--ok:#3dd68c;--bad:#ff8a8e}
 *{box-sizing:border-box;min-width:0}
@@ -213,6 +213,9 @@ section{padding-block:clamp(56px,7vw,92px);border-top:1px solid var(--rule)}sect
 .post header button{margin-left:auto;border:0;background:none;color:var(--dim);font:inherit;min-height:44px;cursor:pointer;text-decoration:underline}
 form{display:flex;flex-direction:column;gap:14px;margin-top:22px;max-width:720px}form label{font-weight:600}form label .field{margin-top:7px;display:block;font-weight:400}textarea.field{min-height:130px;resize:vertical}
 dialog{border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);width:min(440px,calc(100vw - 32px));padding:26px}dialog::backdrop{background:rgb(0 0 0/60%)}dialog .row{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+dialog{max-height:calc(100dvh - 32px);overflow:auto}dialog h2{outline:0}dialog form{margin-top:18px}dialog form .row{margin-top:2px}dialog small{display:block;margin-top:5px;color:var(--dim);font-size:14px;font-weight:400;line-height:1.45}dialog .err:empty,dialog .soft:empty{display:none}
+.tick{display:flex;gap:11px;align-items:flex-start;font-weight:400!important;font-size:16px;line-height:1.45;cursor:pointer}.tick input{flex:none;width:20px;height:20px;margin:2px 0 0;accent-color:var(--cyan)}
+.more{display:flex;flex-wrap:wrap;gap:0 20px;margin-top:16px;padding-top:8px;border-top:1px solid var(--line)}.aslink{min-height:44px;padding:0;border:0;background:none;color:var(--cyan);font:600 15px/1.3 Manrope,sans-serif;text-decoration:underline;cursor:pointer}
 .foot{border-top:1px solid var(--rule);background:var(--deep);color:var(--dim);font-size:14.5px}.foot .wrap{padding-block:26px;display:flex;flex-wrap:wrap;gap:8px 28px}.foot a{color:var(--soft)}
 </style>
 <section class="forum"><div class="wrap">
@@ -230,14 +233,51 @@ dialog{border:1px solid var(--line);border-radius:14px;background:var(--card);co
 <form id="freply"><label for="rbody">Your reply<textarea class="field" id="rbody" maxlength="5000" required></textarea></label><div><button class="btn go" type="submit">Post reply</button></div></form><p id="fone-note" class="err" role="status"></p></div>
 </div></section>
 </div>
+<div data-view="legal" id="legal" hidden>
+<style>.legal{border:0;min-height:70vh}.legal .wrap{max-width:800px}.legal h1{font-size:clamp(34px,4.4vw,52px)}.legal h2{font-size:23px;margin-top:34px}.legal p,.legal ul{margin:10px 0 0;color:var(--soft)}.legal ul{padding-left:20px}.legal li+li{margin-top:6px}.legal b{color:var(--ink)}</style>
+<section class="legal" id="privacy"><div class="wrap">
+<h1>Privacy policy</h1><p>Last changed on 28 December 2026.</p>
+<p>MyFlight is run by an independent developer in Australia. This page says what we keep about you when you use this website and a MyFlight account. Questions and requests: <span data-contact>ask in the forum</span>.</p>
+<h2>What we keep</h2><ul>
+<li><b>Your account:</b> your email address, your password (only in scrambled form, so nobody can read it), your name on the forum, and when you signed up and last signed in.</li>
+<li><b>Your newsletter choice:</b> whether you said yes, and when you said yes or no.</li>
+<li><b>What you post:</b> your forum topics and replies. Everyone can read them, with your forum name.</li>
+<li><b>Technical records:</b> the services that run this site log requests, including your IP address, to keep it working and safe.</li></ul>
+<h2>What we use it for</h2><ul>
+<li>To run your account and the forum, and to send you the emails they need, such as the link that confirms your address.</li>
+<li>To send you news and offers, only if you ticked the box. Untick it under your account at any time, or use the unsubscribe link in the email.</li>
+<li>To stop spam and abuse.</li></ul>
+<p>We don't sell your details, show ads or use tracking cookies. Your browser keeps your sign-in on your own device until you sign out.</p>
+<h2>Who handles it for us</h2><ul>
+<li><b>Supabase</b> keeps accounts and the forum.</li><li><b>GitHub</b> hosts this website.</li><li><b>Our email provider</b> delivers the emails.</li></ul>
+<p>They may store data outside your country.</p>
+<h2>The MyFlight app</h2>
+<p>You can fly without an account. Your voice is turned into text on your own PC, and calls go to the AI you connect yourself. We don't receive either. The app fetches things like weather, maps, charts and live aircraft straight from the services that provide them, and those services see your IP address.</p>
+<h2>How long we keep it, and your rights</h2>
+<p>We keep your details until you delete your account. Open your account on this site and choose <b>Delete account</b>: it removes your details and everything you posted. Copies in backups go when the backups expire. You can also ask us to see, correct or delete your details.</p>
+<p>If you're not happy with our answer, you can complain to the <a href="https://www.oaic.gov.au/privacy/privacy-complaints">Office of the Australian Information Commissioner</a>, or to the privacy regulator where you live.</p>
+<h2>Age and changes</h2><p>Accounts are for people aged 16 or older. If this policy changes in a way that matters, we'll say so here and by email to account holders.</p>
+</div></section>
+<section class="legal" id="terms"><div class="wrap">
+<h1>Terms</h1><p>Last changed on 28 December 2026.</p>
+<p>These terms cover this website, MyFlight accounts and the forum. By creating an account you agree to them. Contact: <span data-contact>ask in the forum</span>.</p>
+<h2>For simulation only</h2><p>MyFlight is for flight simulators. Never use it, its charts or its instructions for real flying or real navigation.</p>
+<h2>Your account</h2><ul><li>You must be 16 or older.</li><li>Use your own email address and keep your password to yourself.</li><li>You can delete your account at any time.</li></ul>
+<h2>The forum</h2><ul><li>Be decent. No abuse, threats, spam, or anything illegal.</li><li>Don't post other people's private details, or charts and software you have no right to share.</li><li>What you write stays yours. You let us show it on the forum until you delete it.</li><li>We may remove posts, and close accounts that break these rules.</li></ul>
+<h2>No promises we can't keep</h2><p>MyFlight is in development. The site and the app can have faults, change, or be unavailable. As far as the law allows, we're not liable for losses from using them. Nothing here takes away rights you have under consumer law, including the Australian Consumer Law.</p>
+<h2>Names</h2><p>MyFlight is not connected with Microsoft, Asobo Studio, or any airline, airport, flight school or air traffic service.</p>
+<h2>Law and changes</h2><p>The law of New South Wales, Australia applies. If we change these terms in a way that matters, we'll say so here and by email to account holders.</p>
+</div></section>
+</div>
 </main>
 
-<footer class="foot"><div class="wrap"><span style="margin-right:auto">For flight simulation only. Not affiliated with Microsoft or Asobo Studio.</span><a href="#faq">Questions</a><a href="#trouble">Troubleshooting</a><a href="#forum">Forum</a></div></footer>
+<footer class="foot"><div class="wrap"><span style="margin-right:auto">For flight simulation only. Not affiliated with Microsoft or Asobo Studio.</span><a href="#faq">Questions</a><a href="#trouble">Troubleshooting</a><a href="#forum">Forum</a><a href="#privacy">Privacy</a><a href="#terms">Terms</a></div></footer>
 
-<dialog id="signin" aria-labelledby="signin-t"><h2 id="signin-t" style="font-size:25px"></h2><p class="soft" id="signin-p" style="margin-top:10px"></p><div class="row" id="signin-b"></div></dialog>
+<dialog id="signin" aria-labelledby="signin-t"><h2 id="signin-t" style="font-size:25px" tabindex="-1"></h2><p class="soft" id="signin-p" style="margin-top:10px;overflow-wrap:anywhere"></p><div id="signin-b"></div></dialog>
 
 <script src="config.js"></script>
 <script src="store.js"></script>
+<script src="account.js"></script>
 <script src="app.js"></script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b){e.value=b;for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))}})})</script>
 </body>
