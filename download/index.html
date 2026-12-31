@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<base href="/">
+<title>Download | MyFlight</title>
+<meta name="description" content="Download MyFlight, the AI ATC add-on for Microsoft Flight Simulator 2020 and 2024: what it needs, how to check the file, and how to update.">
+<link rel="canonical" href="https://myflight.fly/download/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MyFlight">
+<meta property="og:title" content="Download | MyFlight">
+<meta property="og:description" content="Download MyFlight, the AI ATC add-on for Microsoft Flight Simulator 2020 and 2024: what it needs, how to check the file, and how to update.">
+<meta property="og:url" content="https://myflight.fly/download/">
+<meta property="og:image" content="https://myflight.fly/img/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" type="image/png" href="img/icon-192.png" sizes="192x192">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="stylesheet" href="site.css?b7dbfcd5">
+<meta name="robots" content="noindex">
+</head>
+<body>
+<header class="top"><div class="wrap">
+<a class="home" href="./" aria-label="MyFlight, home"><img src="img/logo.png" alt="" width="394" height="149"></a>
+<nav aria-label="Main"><a href="flights/" data-nav="flights">My flights</a><a href="https://docs.myflight.fly/" data-nav="docs">Guides</a><a href="help/" data-nav="help">Help</a><a href="forum/" data-nav="forum">Forum</a></nav>
+<button class="btn" id="account" type="button">Sign in</button>
+</div></header>
+<main>
+<div data-view="download">
+<section class="legal"><div class="wrap"><h1>Download</h1>
+<p id="dl-note" role="status">MyFlight isn't published yet, so there is nothing to download.</p>
+<div id="dl" hidden><p><a class="btn go" id="dl-file">Download MyFlight</a></p>
+<p>Version <b id="dl-version"></b>, <span id="dl-date"></span>, <span id="dl-size"></span></p>
+<p>SHA-256: <code class="mono" id="dl-sha" style="overflow-wrap:anywhere"></code></p></div>
+<h2>Windows will warn you</h2>
+<p>The setup isn't signed yet, so Windows says "Windows protected your PC". Check first that you have the real file. Open the Start menu, type <b>PowerShell</b>, open it, and enter this with the name of your file:</p>
+<p><code class="mono" style="overflow-wrap:anywhere">Get-FileHash "$HOME\Downloads\<span id="dl-name">MyFlight-Setup.exe</span>"</code></p>
+<p>If it shows the same SHA-256 as this page, press <b>More info</b>, then <b>Run anyway</b>. If it doesn't, delete the file.</p>
+<h2>What it needs</h2>
+<ul><li>Windows 10 or 11, 64-bit, with Microsoft Flight Simulator 2020 or 2024.</li><li>About 1 GB of space, and more for the AI model and the voices you choose.</li><li>No administrator rights: it is installed for you only.</li></ul>
+<h2>Updating</h2>
+<p>Close MyFlight and run the new setup. Your settings, sign-ins and flights stay.</p>
+</div></section>
+</div>
+</main>
+<footer class="foot"><div class="wrap"><span style="margin-right:auto">For flight simulation only. Not affiliated with Microsoft or Asobo Studio.</span><a href="https://docs.myflight.fly/">Guides</a><a href="help/#faq">Questions</a><a href="help/#trouble">Troubleshooting</a><a href="forum/">Forum</a><a href="reports/">My reports</a><a href="help/#contact">Contact us</a><a href="privacy/">Privacy</a><a href="terms/">Terms</a></div></footer>
+<dialog id="signin" aria-labelledby="signin-t"><h2 id="signin-t" style="font-size:25px" tabindex="-1"></h2><p class="soft" id="signin-p" style="margin-top:10px;overflow-wrap:anywhere"></p><div id="signin-b"></div></dialog>
+<script src="config.js?b7dbfcd5"></script>
+<script src="store.js?b7dbfcd5"></script>
+<script src="account.js?b7dbfcd5"></script>
+<script src="flights.js?b7dbfcd5"></script>
+<script src="reports.js?b7dbfcd5"></script>
+<script src="app.js?b7dbfcd5"></script>
+</body>
+</html>

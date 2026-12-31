@@ -136,10 +136,11 @@
       store = await Promise.race([openStore(), late]).catch(() => null);
       if (store) {
         me = await store.me();
-        store.onChange(async () => { me = await store.me(); account.update(store, me); window.flights?.update(store, me); if ($('forum')) draw(); });
+        store.onChange(async () => { me = await store.me(); account.update(store, me); window.flights?.update(store, me); window.reports?.update(store, me); if ($('forum')) draw(); });
       }
       account.update(store, me);
       window.flights?.update(store, me);
+      window.reports?.update(store, me);
       const how = await store?.arrived?.();
       if (how) account.arrived(how);
     }
@@ -147,6 +148,7 @@
     const ask = async (what) => { await ready(); account.open(what); };
     $('account').onclick = () => ask();
     if ($('flsign')) $('flsign').onclick = () => ask();
+    if ($('rpsign')) $('rpsign').onclick = () => ask();
     if (!$('forum')) return { ready, ask };
 
     function draw() {
@@ -244,6 +246,25 @@
     const { contact } = window.MYFLIGHT;
     if (contact) a.replaceChildren(el('a', { href: `mailto:${contact}`, textContent: contact }));
   }
+
+  // The Download page: what latest.json (made by the installer's build) says.
+  async function showDownload() {
+    const base = window.MYFLIGHT.downloads;
+    if (!/^https:\/\/\S+\/$/.test(base ?? '')) return;
+    const answer = await fetch('latest.json', { cache: 'no-store' });
+    if (!answer.ok) return;
+    const { version, date, file, bytes, sha256 } = await answer.json();
+    if (!/^[\w.-]+\.exe$/.test(file) || !/^[0-9a-f]{64}$/.test(sha256)) return;
+    $('dl-file').href = base + file;
+    $('dl-version').textContent = version;
+    $('dl-date').textContent = new Date(date).toLocaleDateString('en-GB', { dateStyle: 'long' });
+    $('dl-size').textContent = `${Math.round(bytes / 1e6)} MB`;
+    $('dl-sha').textContent = sha256;
+    $('dl-name').textContent = file;
+    $('dl').hidden = false;
+    $('dl-note').hidden = true;
+  }
+  if ($('dl')) showDownload().catch(() => {}); // the page keeps its first sentence
 
   addEventListener('hashchange', route);
   route();

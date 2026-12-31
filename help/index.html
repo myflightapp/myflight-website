@@ -19,7 +19,7 @@
 <link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
 <link rel="icon" type="image/png" href="img/icon-192.png" sizes="192x192">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
-<link rel="stylesheet" href="site.css?8fa644b6">
+<link rel="stylesheet" href="site.css?b7dbfcd5">
 </head>
 <body>
 <header class="top"><div class="wrap">
@@ -46,9 +46,9 @@
 <details><summary>Can I use it for real flying?</summary><div>No. MyFlight is for flight simulation only.</div></details>
 </div></div></section>
 <section class="help deep" id="trouble"><div class="wrap side"><h2 style="font-size:32px">Troubleshooting</h2><div class="qa">
-<details><summary>ATC doesn't hear me</summary><div><ol><li>Open Settings, Audio, and choose your microphone.</li><li>Hold the talk key until you've finished speaking. It's the key to the left of 1 unless you changed it.</li><li>Look at the Flight page. If your words are there but wrong, try a larger speech model in Settings, Performance.</li></ol></div></details>
-<details><summary>The top bar says "LLM down"</summary><div><ol><li>Open Settings, Performance, AI model. Start or install LM Studio or Ollama there, and choose a model.</li><li>Wait until the model is loaded. The light turns green by itself.</li><li>Still red? Check the address and model name in Settings, LLM.</li></ol></div></details>
-<details><summary>ATC takes a long time to answer</summary><div>The AI shares your graphics card with the simulator. Choose a lower preset in Settings, Performance, or a smaller AI model in the same place. Standard calls stay quick either way.</div></details>
+<details><summary>ATC doesn't hear me</summary><div><ol><li>Open Settings, Microphone and radio, and choose your microphone.</li><li>Hold the talk key until you've finished speaking. It's the key to the left of 1 unless you changed it.</li><li>Look at the Flight page. If your words are there but wrong, try a larger speech model in Settings, Performance.</li></ol></div></details>
+<details><summary>The top bar says "LLM down"</summary><div><ol><li>Open Settings, AI model. Start or install LM Studio or Ollama there, and choose a model.</li><li>Wait until the model is loaded. The light turns green by itself.</li><li>Still red? Check the address and model name in Settings, AI model.</li></ol></div></details>
+<details><summary>ATC takes a long time to answer</summary><div>The AI shares your graphics card with the simulator. Choose a lower preset in Settings, Performance, or a smaller model in Settings, AI model. Standard calls stay quick either way.</div></details>
 <details><summary>It says "Radio is off"</summary><div>Your aircraft has no power. Switch on the battery, ground power or the APU, and the avionics if your aircraft has that switch.</div></details>
 <details><summary>I called, but nobody answered</summary><div><ol><li>Check that COM1 is on the frequency shown on the Flight page.</li><li>If ATC is waiting for a readback, read that back first.</li><li>Say the station's name and your callsign, then your request.</li></ol></div></details>
 <details><summary>MyFlight doesn't connect to the simulator</summary><div>Start MSFS and load into a flight. MyFlight keeps trying and connects by itself. If it doesn't, restart MyFlight with the flight loaded.</div></details>
@@ -57,17 +57,18 @@
 <details><summary>The Charts page is empty</summary><div>Sign in to ChartFox on the Account page. If you're signed in, that airport may have no charts there.</div></details>
 <details><summary>The Map is blank or old</summary><div>The Map needs the internet. Without it you see only the parts you've looked at before. When you're back online it fills in within five minutes.</div></details>
 <details><summary>I can't move or click the overlay</summary><div>It's locked. In the MyFlight window, open View and choose Unlock overlay.</div></details>
-<details><summary>Something else went wrong</summary><div>Post it in the <a href="forum/">forum</a> under Help. Say which simulator and aircraft you were in, the time, what you said and what ATC answered.</div></details>
+<details><summary>Something else went wrong</summary><div>In the app, choose <b>Report</b> on the left. Say what happened and press Send: MyFlight adds the log and the versions. You can follow it under <a href="reports/">My reports</a>. <a href="https://docs.myflight.fly/report-a-problem/">How to report a problem</a>.</div></details>
 </div></div></section>
-<section class="help" id="contact"><div class="wrap side"><h2 style="font-size:32px">Contact us</h2><div><p style="font-size:22px;font-weight:700"><span data-contact>support@myflight.fly</span></p><p class="soft" style="margin-top:10px;max-width:60ch">For anything about your account, privacy or a problem you'd rather not post in the forum. If something went wrong in a flight, say which simulator and aircraft you were in, the time, what you said and what ATC answered.</p></div></div></section>
+<section class="help" id="contact"><div class="wrap side"><h2 style="font-size:32px">Contact us</h2><div><p style="font-size:22px;font-weight:700"><span data-contact>support@myflight.fly</span></p><p class="soft" style="margin-top:10px;max-width:60ch">For anything about your account, privacy or a problem you'd rather not post in the forum. If something went wrong in a flight, choose <b>Report</b> in the app: that sends us the log too. You can also save the report there as a file and attach it to an email.</p></div></div></section>
 </div>
 </main>
-<footer class="foot"><div class="wrap"><span style="margin-right:auto">For flight simulation only. Not affiliated with Microsoft or Asobo Studio.</span><a href="https://docs.myflight.fly/">Guides</a><a href="help/#faq">Questions</a><a href="help/#trouble">Troubleshooting</a><a href="forum/">Forum</a><a href="help/#contact">Contact us</a><a href="privacy/">Privacy</a><a href="terms/">Terms</a></div></footer>
+<footer class="foot"><div class="wrap"><span style="margin-right:auto">For flight simulation only. Not affiliated with Microsoft or Asobo Studio.</span><a href="https://docs.myflight.fly/">Guides</a><a href="help/#faq">Questions</a><a href="help/#trouble">Troubleshooting</a><a href="forum/">Forum</a><a href="reports/">My reports</a><a href="help/#contact">Contact us</a><a href="privacy/">Privacy</a><a href="terms/">Terms</a></div></footer>
 <dialog id="signin" aria-labelledby="signin-t"><h2 id="signin-t" style="font-size:25px" tabindex="-1"></h2><p class="soft" id="signin-p" style="margin-top:10px;overflow-wrap:anywhere"></p><div id="signin-b"></div></dialog>
-<script src="config.js?8fa644b6"></script>
-<script src="store.js?8fa644b6"></script>
-<script src="account.js?8fa644b6"></script>
-<script src="flights.js?8fa644b6"></script>
-<script src="app.js?8fa644b6"></script>
+<script src="config.js?b7dbfcd5"></script>
+<script src="store.js?b7dbfcd5"></script>
+<script src="account.js?b7dbfcd5"></script>
+<script src="flights.js?b7dbfcd5"></script>
+<script src="reports.js?b7dbfcd5"></script>
+<script src="app.js?b7dbfcd5"></script>
 </body>
 </html>

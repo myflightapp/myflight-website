@@ -2,7 +2,7 @@
 // storage of a Claude page (preview). forum.js knows only the functions returned here:
 //   me() -> {id, name, moderator, email} | null    signOut()
 //   Supabase only: signUp, logIn, resend, forgot, newPassword, rename, newsletter,
-//   flights, saveFlight, removeFlight (flights.js), setNewsletter, setPhoto, removeAccount, arrived (used by account.js), removePhotoOf
+//   flights, saveFlight, removeFlight (flights.js), reports and what follows it (reports.js), setNewsletter, setPhoto, removeAccount, arrived (used by account.js), removePhotoOf
 // A photo is an address, or "" without one.
 //   topics() -> [{id, title, body, cat, by, name, mod, at, replies, last}]
 //   replies(topicId) -> [{id, body, by, name, mod, at}]   mod: the author is a moderator
@@ -32,6 +32,7 @@
     // "" without a photo. The time in the address makes a new photo a new address.
     const photo = (id, p) => (p?.avatar_at ? `${cfg.supabaseUrl}/storage/v1/object/public/avatars/${id}.jpg?v=${Date.parse(p.avatar_at)}` : '');
     const file = (id) => `${id}.jpg`;
+    const reportFile = (r) => `${r.author_id}/${r.id}.zip`;
     const topicRow = (t) => ({
       id: t.id, title: t.title, body: t.body, cat: t.category, by: t.author_id,
       name: t.profiles?.display_name || 'Pilot', mod: t.profiles?.role === 'moderator', photo: photo(t.author_id, t.profiles), at: Date.parse(t.created_at),
@@ -63,6 +64,31 @@
       // A new one, or the one with this id.
       saveFlight: async (values, id) => must(await (id ? sb.from('flights').update(values).eq('id', id) : sb.from('flights').insert(values))),
       removeFlight: async (id) => must(await sb.from('flights').delete().eq('id', id)),
+      // Problem reports: a member gets their own, a moderator all (005-reports.sql).
+      reports: async () => must(await sb.from('reports').select('id, number, author_id, kind, body, happened_at, app_version, core_version, windows, simulator, has_file, status, fixed_in, note, duplicate_of, created_at')
+        .order('number', { ascending: false }).limit(500)).map((r) => ({ ...r, name: '' })),
+      reportNotes: async () => Object.fromEntries(must(await sb.from('report_notes').select('report_id, note')).map((n) => [n.report_id, n.note])),
+      reportExcerpt: async (id) => must(await sb.from('reports').select('excerpt').eq('id', id).single()).excerpt,
+      reportFile: async (r) => must(await sb.storage.from('reports').download(reportFile(r))),
+      // What is fixed is fixed for everyone who reported the same.
+      answerReport: async (r, values, own) => {
+        if (values.duplicate_of && values.status === 'closed') { // the other one may be fixed already
+          const [other] = must(await sb.from('reports').select('status,fixed_in,note').eq('number', values.duplicate_of));
+          if (other?.status === 'fixed') values = { ...values, status: 'fixed', fixed_in: other.fixed_in, note: other.note };
+        }
+        must(await sb.from('reports').update(values).eq('id', r.id));
+        if (values.status === 'fixed') must(await sb.from('reports').update({ status: 'fixed', fixed_in: values.fixed_in, note: values.note }).eq('duplicate_of', r.number));
+        must(await sb.from('report_notes').upsert({ report_id: r.id, note: own }));
+      },
+      // The file first: a report that is gone no longer says where it was.
+      removeReport: async (r) => {
+        if (r.has_file) must(await sb.storage.from('reports').remove([reportFile(r)]));
+        must(await sb.from('reports').delete().eq('id', r.id));
+      },
+      sweepReports: async () => {
+        const left = must(await sb.rpc('report_files_left'));
+        for (let i = 0; i < left.length; i += 100) must(await sb.storage.from('reports').remove(left.slice(i, i + 100)));
+      },
       // A picture (JPEG blob), or null to take it away. Gives the new address.
       setPhoto: async (blob) => {
         const mine = sb.storage.from('avatars');
@@ -73,9 +99,12 @@
         return photo(user.id, { avatar_at: at });
       },
       removePhotoOf: async (id) => { must(await sb.storage.from('avatars').remove([file(id)])); must(await sb.rpc('remove_photo_of', { member: id })); },
-      // The photo first: it would stay behind, because the database cannot delete a file.
+      // The files first: they would stay behind, because the database cannot delete a file.
       removeAccount: async () => {
         if (user.photos) must(await sb.storage.from('avatars').remove([file(user.id)]));
+        const sent = await sb.from('reports').select('id, author_id').eq('author_id', user.id).eq('has_file', true);
+        if (sent.error && !['PGRST205', '42P01'].includes(sent.error.code)) must(sent); // no such table: before 005-reports.sql
+        if (sent.data?.length) must(await sb.storage.from('reports').remove(sent.data.map(reportFile)));
         must(await sb.rpc('delete_my_account'));
         await sb.auth.signOut({ scope: 'local' });
       },
